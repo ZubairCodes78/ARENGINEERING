@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import FadeUp from "@/components/ui/FadeUp";
@@ -35,7 +36,11 @@ export default function ContactBand() {
                 </li>
                 <li className="flex gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-                  {COMPANY.phone}
+                  <a href={`tel:${COMPANY.phoneRaw}`}>Call: {COMPANY.phone}</a>
+                </li>
+                <li className="flex gap-3">
+                  <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+                  <a href={`https://wa.me/${COMPANY.whatsapp}`}>WhatsApp only: {COMPANY.whatsappDisplay}</a>
                 </li>
                 <li className="flex gap-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />

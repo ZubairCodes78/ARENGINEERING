@@ -134,7 +134,7 @@ export default function ContactPage() {
                     variant="whatsapp"
                   >
                     <WhatsAppIcon className="mr-2 h-4 w-4" />
-                    WhatsApp
+                    WhatsApp only: {COMPANY.whatsappDisplay}
                   </Button>
                   <Button href={`tel:${COMPANY.phoneRaw}`} variant="outline">
                     <Phone className="mr-2 h-4 w-4" />

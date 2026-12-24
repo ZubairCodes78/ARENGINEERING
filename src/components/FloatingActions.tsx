@@ -76,7 +76,7 @@ function getAssistantReply(message: string) {
   }
 
   if (value.includes("contact") || value.includes("phone") || value.includes("email") || value.includes("address")) {
-    return `Contact AL Raheem Engineering at ${COMPANY.phone}, email ${COMPANY.email}, or visit ${COMPANY.address.full}. Business hours are ${COMPANY.hours}.`;
+    return `Call ${COMPANY.phone}, message ${COMPANY.whatsappDisplay} (WhatsApp only), email ${COMPANY.email}, or visit ${COMPANY.address.full}. Business hours are ${COMPANY.hours}.`;
   }
 
   if (value.includes("whatsapp")) {

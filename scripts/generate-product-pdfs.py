@@ -107,7 +107,7 @@ def header_footer(c, company, page_num, title):
     c.line(16 * mm, 14 * mm, PAGE_W - 16 * mm, 14 * mm)
     c.setFillColor(DARK)
     c.setFont("Helvetica", 7.2)
-    c.drawString(16 * mm, 9.4 * mm, f"{company['website']}  |  {company['email']}  |  {company['phone']}")
+    c.drawString(16 * mm, 9.4 * mm, f"{company['website']}  |  {company['email']}  |  Call: {company['phone']}  |  WhatsApp only: {company['whatsappDisplay']}")
     c.setFont("Helvetica", 6.9)
     c.drawString(16 * mm, 5.5 * mm, "Copyright AL RAHEEM ENGINEERING")
     c.drawRightString(PAGE_W - 16 * mm, 5.5 * mm, f"Page {page_num}")
@@ -266,6 +266,7 @@ def make_brochure(product, company):
         ("Website", company["website"]),
         ("Email", company["email"]),
         ("Phone", company["phone"]),
+        ("WhatsApp only", company["whatsappDisplay"]),
         ("Address", company["address"]["full"]),
     ]
     y = PAGE_H - 66 * mm
@@ -368,6 +369,7 @@ def make_technical(product, company):
         ("Website", company["website"]),
         ("Email", company["email"]),
         ("Phone", company["phone"]),
+        ("WhatsApp only", company["whatsappDisplay"]),
         ("Address", company["address"]["full"]),
     ]
     y = 103 * mm
@@ -379,7 +381,7 @@ def make_technical(product, company):
         c.setFont("Helvetica-Bold", 8.5)
         c.drawString(24 * mm, y - 2 * mm, label)
         draw_wrapped(c, value, 70 * mm, y - 2 * mm, 108 * mm, "Helvetica", 8.7, 11, DARK)
-        y -= 19 * mm
+        y -= 17 * mm
     c.save()
     set_metadata(output, title, "Technical Datasheet")
     return output

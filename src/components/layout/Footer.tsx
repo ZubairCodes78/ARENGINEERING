@@ -51,6 +51,7 @@ export default function Footer() {
             <div className="mt-6 space-y-2 text-xs text-white/50">
               <p>📍 {COMPANY.address.full}</p>
               <p>📞 Phone: {COMPANY.phone}</p>
+              <a href={`https://wa.me/${COMPANY.whatsapp}`}>WhatsApp only: {COMPANY.whatsappDisplay}</a>
               <p>✉️ Email: {COMPANY.email}</p>
             </div>
           </div>
@@ -119,7 +120,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  WhatsApp Inquiry
+                  WhatsApp only: {COMPANY.whatsappDisplay}
                 </a>
               </li>
             </ul>
