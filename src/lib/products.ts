@@ -34,8 +34,10 @@ const PRODUCT_IMAGE_SETS: Partial<Record<string, string[]>> = {
   "AR-1200": [
     "/images/products/AR-1200-overview.webp",
     "/images/products/AR-1200-rear.webp",
-    "/images/products/AR-1200-film.webp",
-    "/images/products/AR-1200-output.webp",
+  ],
+  "AR-250": [
+    "/images/products/AR-250-film.webp",
+    "/images/products/AR-250-output.webp",
   ],
 };
 
