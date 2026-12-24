@@ -111,9 +111,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-flow-wrap.png",
-        width: 1200,
-        height: 630,
+        url: "/images/products/AR-210-overview.webp",
+        width: 1600,
+        height: 1200,
         alt: "AL RAHEEM ENGINEERING - Packaging Machine Manufacturer Pakistan",
       },
     ],
@@ -123,7 +123,7 @@ export const metadata: Metadata = {
     title: "Packaging Machine Manufacturer Pakistan | AL RAHEEM ENGINEERING",
     description:
       "Reliable industrial packaging machines for food, confectionery, bakery, snacks, soap, cosmetics, and pharmaceutical production in Pakistan.",
-    images: ["/images/hero-flow-wrap.png"],
+    images: ["/images/products/AR-210-overview.webp"],
     site: "@Alraheemengine",
     creator: "@Alraheemengine",
   },
@@ -148,7 +148,7 @@ export default function RootLayout({
           url: `${COMPANY.websiteUrl}/images/logo.png`,
           caption: COMPANY.name,
         },
-        image: `${COMPANY.websiteUrl}/images/hero-flow-wrap.png`,
+        image: `${COMPANY.websiteUrl}/images/products/AR-210-overview.webp`,
         description: COMPANY.description,
         email: COMPANY.email,
         telephone: COMPANY.phoneInternational,

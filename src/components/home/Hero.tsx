@@ -10,16 +10,16 @@ import { COMPANY } from "@/lib/constants";
 
 const slides = [
   {
-    src: "/images/hero-flow-wrap.png",
+    src: "/images/products/AR-210-overview.webp",
     alt: "AL Raheem Engineering AR-210 Horizontal Flow Wrap Packaging Machine Pakistan",
   },
   {
-    src: "/images/hero-candy-packing.png",
+    src: "/images/products/AR-1200-overview.webp",
     alt: "AL Raheem Engineering AR-1200 High Speed Candy Packing Machine Pakistan",
   },
   {
-    src: "/images/hero-pouch-line.png",
-    alt: "AL Raheem Engineering Industrial Packaging Production Line Lahore Pakistan",
+    src: "/images/products/AR-300-overview.webp",
+    alt: "AL Raheem Engineering AR-300 Zombie Packing Machine",
   },
 ];
 
@@ -50,42 +50,13 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[90vh] overflow-hidden bg-primary">
-      {slides.map((slide, index) => {
-        // Strictly only render slide 0 on initial load; render subsequent slides only when needed
-        if (!loadedIndices.includes(index)) {
-          return null;
-        }
-
-        return (
-          <div
-            key={slide.src}
-            className="absolute inset-0 transition-opacity duration-1000"
-            style={{ opacity: active === index ? 1 : 0 }}
-            aria-hidden={active !== index}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={index === 0}
-              loading={index === 0 ? "eager" : "lazy"}
-              sizes="100vw"
-              quality={85}
-              className="object-cover object-center"
-            />
-          </div>
-        );
-      })}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,18,31,0.42)_0%,rgba(4,18,31,0.76)_58%,rgba(4,18,31,0.86)_100%)]" />
-      <div className="absolute inset-0 bg-primary/24" />
-
-      <Container className="relative flex min-h-[90vh] items-center justify-center pb-20 pt-36 lg:pt-40">
+      <Container className="relative grid min-h-[90vh] items-center gap-10 pb-24 pt-36 lg:grid-cols-2 lg:pt-40">
         <FadeUp className="w-full">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="text-sm font-semibold tracking-[0.02em] text-secondary">
+            <p className="text-sm font-semibold tracking-[0.02em] text-white/80">
               Packaging Machine Manufacturer in Pakistan
             </p>
-            <h1 className="mx-auto mt-6 max-w-5xl font-heading text-5xl font-semibold leading-[1.02] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mx-auto mt-6 max-w-5xl font-heading text-5xl font-semibold leading-[1.02] text-white sm:text-6xl lg:text-5xl xl:text-6xl">
               {COMPANY.name}
             </h1>
             <p className="mt-5 font-heading text-2xl font-medium text-white/86 sm:text-3xl">
@@ -115,6 +86,34 @@ export default function Hero() {
             </div>
           </div>
         </FadeUp>
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
+          {slides.map((slide, index) => {
+            // Strictly only render slide 0 on initial load; render subsequent slides only when needed
+            if (!loadedIndices.includes(index)) {
+              return null;
+            }
+
+            return (
+              <div
+                key={slide.src}
+                className="absolute inset-0 transition-opacity duration-1000"
+                style={{ opacity: active === index ? 1 : 0 }}
+                aria-hidden={active !== index}
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  quality={85}
+                  className="object-contain object-center"
+                />
+              </div>
+            );
+          })}
+        </div>
       </Container>
 
       <div className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 gap-3">

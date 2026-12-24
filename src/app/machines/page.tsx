@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     locale: "en_PK",
     images: [
       {
-        url: "/images/hero-flow-wrap.png",
-        width: 1200,
-        height: 630,
+        url: "/images/products/AR-210-overview.webp",
+        width: 1600,
+        height: 1200,
         alt: "AL Raheem Engineering Packaging Machines Catalog Pakistan",
       },
     ],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Packaging Machinery Pakistan | Industrial Packaging Machine Manufacturer",
     description:
       "Complete AR series industrial packaging machinery catalogue from AL Raheem Engineering in Pakistan.",
-    images: ["/images/hero-flow-wrap.png"],
+    images: ["/images/products/AR-210-overview.webp"],
   },
 };
 

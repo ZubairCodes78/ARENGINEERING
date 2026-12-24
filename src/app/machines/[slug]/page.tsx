@@ -54,8 +54,8 @@ export async function generateMetadata({ params }: MachineDetailPageProps): Prom
   const canonical = `/machines/${getMachineSlug(product.slug)}`;
   const images = getProductImages(product).map((img) => ({
     url: img,
-    width: 1200,
-    height: 630,
+    width: 1600,
+    height: 1200,
     alt: `${product.name} - Industrial Packaging Machine Lahore Pakistan`,
   }));
 
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: MachineDetailPageProps): Prom
       card: "summary_large_image",
       title,
       description,
-      images: [images[0].url],
+      images: images.map(({ url }) => url),
       site: "@Alraheemengine",
       creator: "@Alraheemengine",
     },
@@ -156,7 +156,7 @@ export default async function MachineDetailPage({ params }: MachineDetailPagePro
           addressCountry: COMPANY.address.countryCode,
         },
       },
-      image: productImages.map((image) => `${COMPANY.websiteUrl}${image}`),
+      image: !productImages.length ? undefined : productImages.map((image) => `${COMPANY.websiteUrl}${image}`),
       url: machineUrl,
       offers: {
         "@type": "Offer",
@@ -327,7 +327,7 @@ export default async function MachineDetailPage({ params }: MachineDetailPagePro
               </p>
               <h2 className="mt-3 font-heading text-4xl font-semibold text-primary">Machine Specifications</h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-dark-gray/78">
-                Complete verified technical specifications of the machine.
+                Confirm final specifications for your product and configuration before ordering.
               </p>
               <div className="mt-8 overflow-hidden rounded-[18px] border border-border bg-white shadow-[0_18px_52px_rgba(8,40,68,0.07)]">
                 <div className="grid grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] border-b border-border bg-primary text-white">

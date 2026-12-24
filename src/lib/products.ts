@@ -28,23 +28,16 @@ export interface Product {
   faqs?: ProductFAQ[];
 }
 
-const PRODUCT_IMAGE_SETS = {
-  flowWrap: [
-    "/images/products/flow-wrap-main.png",
-    "/images/products/candy-packing-main.png",
-    "/images/products/pouch-line-main.png",
+const PRODUCT_IMAGE_SETS: Partial<Record<string, string[]>> = {
+  "AR-210": ["/images/products/AR-210-overview.webp"],
+  "AR-300": ["/images/products/AR-300-overview.webp"],
+  "AR-1200": [
+    "/images/products/AR-1200-overview.webp",
+    "/images/products/AR-1200-rear.webp",
+    "/images/products/AR-1200-film.webp",
+    "/images/products/AR-1200-output.webp",
   ],
-  candy: [
-    "/images/products/candy-packing-main.png",
-    "/images/products/flow-wrap-main.png",
-    "/images/products/pouch-line-main.png",
-  ],
-  pouch: [
-    "/images/products/pouch-line-main.png",
-    "/images/products/flow-wrap-main.png",
-    "/images/products/candy-packing-main.png",
-  ],
-} as const;
+};
 
 export const PRODUCTS: Product[] = [
   {
@@ -73,8 +66,8 @@ export const PRODUCTS: Product[] = [
       { label: "Start / Stop", value: "Soft start and soft stop" },
       { label: "Machine Type", value: "Automatic multi-purpose packing machine" },
       { label: "Size of Pack (L x W x H)", value: "Dynamic according to product sample" },
-      { label: "Machine Dimensions (L x W x H)", value: "Custom industrial frame configuration" },
-      { label: "Machine Weight", value: "Heavy-duty industrial construction" },
+      { label: "Machine Dimensions (L x W x H)", value: "Confirm for your configuration" },
+      { label: "Machine Weight", value: "Confirm for your configuration" },
       { label: "Film Reel (Outer / Core Diameter)", value: "Standard industrial packaging film reel" },
       { label: "Conveyor Length", value: "Configured according to feeding requirement" },
       { label: "Machine Capacity", value: "Dynamic according to product and film" },
@@ -146,8 +139,8 @@ export const PRODUCTS: Product[] = [
       { label: "Start / Stop", value: "Soft start and soft stop" },
       { label: "Machine Type", value: "Automatic toffee packing machine" },
       { label: "Size of Pack (L x W x H)", value: "Configured for soft and hard toffee sizes" },
-      { label: "Machine Dimensions (L x W x H)", value: "High-speed wrapping line configuration" },
-      { label: "Machine Weight", value: "Heavy-duty wrapped candy frame" },
+      { label: "Machine Dimensions (L x W x H)", value: "Confirm for your configuration" },
+      { label: "Machine Weight", value: "Confirm for your configuration" },
       { label: "Film Reel (Outer / Core Diameter)", value: "Twist wrap and fold wrap compatible reels" },
       { label: "Conveyor Length", value: "Configured to feeding and counting system" },
       { label: "Machine Capacity", value: "Up to 800 packs / minute" },
@@ -217,13 +210,13 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Start / Stop", value: "Soft start and soft stop" },
       { label: "Size of Pack (L x W x H)", value: "Dynamic according to candy and sachet format" },
-      { label: "Machine Dimensions (L x W x H)", value: "Industrial high-speed candy packing line" },
+      { label: "Machine Dimensions (L x W x H)", value: "Confirm for your configuration" },
       { label: "Machine Weight", value: "1,400 KG" },
       { label: "Film Reel (Outer / Core Diameter)", value: "300 / 70 mm" },
       { label: "Conveyor Length", value: "Configured according to product feeding" },
       {
         label: "Machine Capacity",
-        value: "High-speed industrial output (Speed rating pending manual verification for AR-1200)",
+        value: "Confirm with a product sample",
       },
       { label: "Electric Motor", value: "2 HP + 0.5 HP" },
       { label: "Machine Load", value: "15 Amp (2.8 kW)" },
@@ -249,13 +242,13 @@ export const PRODUCTS: Product[] = [
       { label: "Power", value: "440 VAC 3-phase, 15 Amp" },
       { label: "Total Weight", value: "1,400 KG" },
       { label: "Pack Range", value: "2g - 200g" },
-      { label: "Max Speed", value: "High-speed continuous (Pending verification)" },
+      { label: "Max Speed", value: "Confirm with a product sample" },
     ],
     faqs: [
       {
         question: "What is the sealing style and configuration of the AR-1200 candy packing machine?",
         answer:
-          "The AR-1200 delivers versatile 3-side and centre heat sealing for small confectionery pieces and sachets with inverter-based drive control. (Operating speed subject to factory verification for the AR-1200 series).",
+          "The AR-1200 delivers versatile 3-side and centre heat sealing for small confectionery pieces and sachets with inverter-based drive control. Contact us with your pack size and film type to confirm the operating speed.",
       },
       {
         question: "What are the electrical and weight specifications of the AR-1200?",
@@ -296,8 +289,8 @@ export const PRODUCTS: Product[] = [
       { label: "Start / Stop", value: "Soft start and soft stop" },
       { label: "Machine Type", value: "Automatic noodle and pasta pouch packing" },
       { label: "Size of Pack (L x W x H)", value: "Configured according to noodle pack size" },
-      { label: "Machine Dimensions (L x W x H)", value: "Line size configured to weighing and feeding system" },
-      { label: "Machine Weight", value: "Industrial food production frame" },
+      { label: "Machine Dimensions (L x W x H)", value: "Confirm for your configuration" },
+      { label: "Machine Weight", value: "Confirm for your configuration" },
       { label: "Film Reel (Outer / Core Diameter)", value: "Standard pouch packing film reel" },
       { label: "Conveyor Length", value: "Configured according to dry product feeding" },
       { label: "Machine Capacity", value: "Dynamic according to pack weight and feeding system" },
@@ -354,7 +347,7 @@ export const PRODUCTS: Product[] = [
       "The AR-210 Horizontal Flow Wrap Machine wraps individual products in continuous film with stable speed, registration, and sealing. It is suitable for bakery, confectionery, wafer, and soap packaging lines with 220V single-phase electrical operation.",
     seoTitle: "Horizontal Flow Wrap Machine (AR-210) | Biscuit, Chocolate & Soap Wrapper Pakistan",
     seoDescription:
-      "AR-210 horizontal flow wrap machine by AL Raheem Engineering. 100 packs/min, 220V single phase, 1000 KG frame. Ideal for biscuits, chocolates, wafers, and soap bars in Lahore, Pakistan.",
+      "AR-210 horizontal flow wrap machine by AL Raheem Engineering. Up to 100 packs/min, 220V single phase, 1000 KG frame. Ideal for biscuits, chocolates, wafers, and soap bars in Lahore, Pakistan.",
     targetKeywords: [
       "flow wrap machine",
       "AR-210 flow wrap machine",
@@ -394,7 +387,7 @@ export const PRODUCTS: Product[] = [
       { label: "Wrap Type", value: "Horizontal flow wrap" },
       { label: "Max Speed", value: "Up to 100 packs/min" },
       { label: "Power", value: "220 VAC single phase, 10 Amp" },
-      { label: "Film Path", value: "Bottom feed, top seal" },
+      { label: "Film Path", value: "Confirm film routing for your product" },
       { label: "Pack Dimensions", value: "100-300 x 25-75 x 40-80 mm" },
     ],
     faqs: [
@@ -445,7 +438,7 @@ export const PRODUCTS: Product[] = [
       { label: "Machine Weight", value: "1,000 KG" },
       { label: "Film Reel (Outer / Core Diameter)", value: "300 / 70 mm" },
       { label: "Conveyor Length", value: "10 ft" },
-      { label: "Machine Capacity", value: "Up to 80-100 packs / minute" },
+      { label: "Machine Capacity", value: "80-100 packs / minute" },
       { label: "Electric Motor", value: "1 HP + 0.5 HP" },
       { label: "Machine Load", value: "10 Amp (2 kW)" },
       { label: "Standard Equipment", value: "Photo electric eye and inverter" },
@@ -513,13 +506,13 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Start / Stop", value: "Soft start and soft stop" },
       { label: "Size of Pack (L x W x H)", value: "Configured for ice cream bar, cup and novelty formats" },
-      { label: "Machine Dimensions (L x W x H)", value: "Frozen-product packing line configuration" },
+      { label: "Machine Dimensions (L x W x H)", value: "Confirm for your configuration" },
       { label: "Machine Weight", value: "850 KG" },
       { label: "Film Reel (Outer / Core Diameter)", value: "Cold line compatible packaging film reel" },
       { label: "Conveyor Length", value: "Configured according to frozen product infeed" },
       {
         label: "Machine Capacity",
-        value: "High-speed frozen-line output (Speed rating pending manual verification for AR-180)",
+        value: "Confirm with a product sample",
       },
       { label: "Electric Motor", value: "Automatic ice cream packing drive system" },
       { label: "Machine Load", value: "Configured for frozen line operation" },
@@ -538,7 +531,7 @@ export const PRODUCTS: Product[] = [
     ],
     applications: ["Ice cream bars", "Ice cream cups", "Frozen novelty products", "Kulfi packs"],
     technicalDetails: [
-      { label: "Max Speed", value: "High-speed continuous (Pending verification)" },
+      { label: "Max Speed", value: "Confirm with a product sample" },
       { label: "Machine Weight", value: "850 KG" },
       { label: "Environment", value: "Frozen product line" },
       { label: "Construction", value: "Industrial production surfaces" },
@@ -552,7 +545,7 @@ export const PRODUCTS: Product[] = [
       {
         question: "What is the speed capacity of the AR-180 in cold factory environments?",
         answer:
-          "It delivers high output speeds with fast-action sealing to preserve frozen product integrity. (Operating speed subject to factory verification for the AR-180 series).",
+          "Contact us with the product size, film type and feeding method to confirm the operating speed.",
       },
       {
         question: "Where is the AR-180 manufactured and supported?",
@@ -595,24 +588,12 @@ export function getMachineSlug(productSlug: string): string {
   return MACHINE_SLUGS[productSlug] ?? productSlug;
 }
 
-export function getProductImage(product: Pick<Product, "category" | "applications">): string {
+export function getProductImage(product: Pick<Product, "model">): string | undefined {
   return getProductImages(product)[0];
 }
 
-export function getProductImages(product: Pick<Product, "category" | "applications">): string[] {
-  if (product.category === "Flow Wrap Machines") {
-    return [...PRODUCT_IMAGE_SETS.flowWrap];
-  }
-
-  if (
-    product.applications.some((application) =>
-      ["Candy", "Toffee", "Confectionery", "Soft candy", "Hard candy"].includes(application)
-    )
-  ) {
-    return [...PRODUCT_IMAGE_SETS.candy];
-  }
-
-  return [...PRODUCT_IMAGE_SETS.pouch];
+export function getProductImages(product: Pick<Product, "model">): string[] {
+  return [...(PRODUCT_IMAGE_SETS[product.model] ?? [])];
 }
 
 export function getProductBrochurePath(productSlug: string): string {

@@ -82,9 +82,12 @@ def draw_wrapped(c, text, x, y, width, font="Helvetica", size=9.5, leading=14, c
 
 
 def draw_image_cover(c, img, x, y, w, h):
-    if not img.exists():
+    if not img.is_file():
         c.setFillColor(LIGHT)
         c.roundRect(x, y, w, h, 8, fill=1, stroke=0)
+        c.setFillColor(PRIMARY)
+        c.setFont("Helvetica-Bold", 9)
+        c.drawCentredString(x+w/2, y+h/2, "Image coming soon")
         return
     c.drawImage(str(img), x, y, width=w, height=h, preserveAspectRatio=True, anchor="c", mask="auto")
 
@@ -178,18 +181,18 @@ def make_brochure(product, company):
     c.setFillColor(colors.white)
     c.setFont("Helvetica-Bold", 28)
     y = PAGE_H - 58 * mm
-    for line in wrap_text(product["name"], "Helvetica-Bold", 28, 92 * mm):
+    for line in wrap_text(product["name"], "Helvetica-Bold", 28, 174 * mm):
         c.drawString(18 * mm, y, line)
         y -= 12 * mm
     c.setFont("Helvetica", 11)
     y -= 3 * mm
-    y = draw_wrapped(c, product["shortDescription"], 18 * mm, y, 82 * mm, "Helvetica", 11, 17, colors.HexColor("#D7E3EF"))
+    y = draw_wrapped(c, product["shortDescription"], 18 * mm, y, 166 * mm, "Helvetica", 11, 17, colors.HexColor("#D7E3EF"))
     c.setFillColor(SECONDARY)
     c.roundRect(18 * mm, y - 17 * mm, 47 * mm, 10 * mm, 5 * mm, fill=1, stroke=0)
     c.setFillColor(colors.white)
     c.setFont("Helvetica-Bold", 8.5)
     c.drawCentredString(41.5 * mm, y - 13.2 * mm, "INDUSTRIAL PACKAGING")
-    draw_image_cover(c, image_path(product["images"][0]), 112 * mm, 45 * mm, 80 * mm, 130 * mm)
+    draw_image_cover(c, image_path(next(iter(product["images"]), "")), 18 * mm, 28 * mm, 174 * mm, 130 * mm)
     c.showPage()
 
     # Page 2
@@ -233,7 +236,7 @@ def make_brochure(product, company):
     c.setFont("Helvetica-Bold", 22)
     c.drawString(18 * mm, PAGE_H - 45 * mm, "Production visuals")
     gallery_y = PAGE_H - 126 * mm
-    for idx, img in enumerate(product["images"][:3]):
+    for idx, img in enumerate(product["images"][1:4] or product["images"] or [""]):
         x = 18 * mm + idx * 60 * mm
         c.setFillColor(LIGHT)
         c.roundRect(x, gallery_y, 52 * mm, 62 * mm, 8, fill=1, stroke=0)
@@ -250,7 +253,7 @@ def make_brochure(product, company):
         c.drawString(x + 4 * mm, y + 7 * mm, spec["label"][:38])
         c.setFillColor(DARK)
         c.setFont("Helvetica", 7.4)
-        c.drawString(x + 4 * mm, y + 3.2 * mm, spec["value"][:44])
+        c.drawString(x + 4 * mm, y + 3.2 * mm, spec["value"])
     c.showPage()
 
     # Page 4
@@ -275,20 +278,16 @@ def make_brochure(product, company):
         c.drawString(23 * mm, y - 1 * mm, label.upper())
         draw_wrapped(c, value, 54 * mm, y - 1 * mm, 70 * mm, "Helvetica", 8.8, 11, PRIMARY)
         y -= 18 * mm
-    draw_qr_placeholder(c, 150 * mm, PAGE_H - 88 * mm, 35 * mm)
-    c.setFillColor(DARK)
-    c.setFont("Helvetica", 8)
-    c.drawCentredString(167.5 * mm, PAGE_H - 94 * mm, "QR code placeholder")
     c.setFillColor(PRIMARY)
     c.setFont("Helvetica-Bold", 18)
     c.drawString(18 * mm, 62 * mm, "Reliable packaging solutions engineered for industry.")
-    draw_wrapped(c, "This brochure is prepared as a replaceable sales document. Product configuration, output speed and final specifications may be confirmed during quotation.", 18 * mm, 50 * mm, 160 * mm, "Helvetica", 9.2, 14, DARK)
+    draw_wrapped(c, "Ask us to confirm output speed and configuration for your product sample and packaging film.", 18 * mm, 50 * mm, 160 * mm, "Helvetica", 9.2, 14, DARK)
     c.save()
     set_metadata(output, title, "Industrial Packaging Machine Brochure", "Packaging Machine, Industrial Machine, Brochure")
     return output
 
 
-def spec_table(c, specs, x, y, w, row_h=11 * mm):
+def spec_table(c, specs, x, y, w, row_h=10 * mm):
     left_w = w * 0.43
     c.setFillColor(PRIMARY)
     c.roundRect(x, y - row_h, w, row_h, 5, fill=1, stroke=0)
@@ -336,19 +335,16 @@ def make_technical(product, company):
         title_y -= 9.5 * mm
     c.setFillColor(DARK)
     c.setFont("Helvetica", 9)
-    c.drawString(18 * mm, title_y - 1 * mm, "Complete technical specifications and installation reference.")
+    c.drawString(18 * mm, title_y - 1 * mm, "Confirm the final configuration before ordering.")
     c.setFillColor(LIGHT)
     c.setStrokeColor(BORDER)
     c.roundRect(145 * mm, PAGE_H - 72 * mm, 42 * mm, 32 * mm, 6, fill=1, stroke=1)
     c.setFillColor(PRIMARY)
     c.setFont("Helvetica-Bold", 8)
-    c.drawCentredString(166 * mm, PAGE_H - 56 * mm, "MACHINE DIAGRAM")
-    c.setFillColor(DARK)
-    c.setFont("Helvetica", 7)
-    c.drawCentredString(166 * mm, PAGE_H - 61 * mm, "Placeholder")
+    draw_image_cover(c, image_path(next(iter(product["images"]), "")), 145 * mm, PAGE_H - 72 * mm, 42 * mm, 32 * mm)
     table_y = min(PAGE_H - 82 * mm, title_y - 14 * mm)
     y = spec_table(c, product["specs"], 18 * mm, table_y, 170 * mm)
-    if y < 38 * mm:
+    if y < 150 * mm:
         c.showPage()
         header_footer(c, company, 2, title)
         y = PAGE_H - 34 * mm
@@ -367,20 +363,14 @@ def make_technical(product, company):
         "Preventive maintenance and spare parts support available.",
     ]
     draw_feature_cards(c, operating, 18 * mm, y - 69 * mm, 170 * mm, 16 * mm, cols=1)
-    c.showPage()
-
-    header_footer(c, company, 2, title)
-    draw_label(c, "Contact Information", 18 * mm, PAGE_H - 34 * mm)
-    c.setFillColor(PRIMARY)
-    c.setFont("Helvetica-Bold", 22)
-    c.drawString(18 * mm, PAGE_H - 45 * mm, company["name"])
+    draw_label(c, "Contact Information", 18 * mm, 122 * mm)
     rows = [
         ("Website", company["website"]),
         ("Email", company["email"]),
         ("Phone", company["phone"]),
         ("Address", company["address"]["full"]),
     ]
-    y = PAGE_H - 65 * mm
+    y = 103 * mm
     for label, value in rows:
         c.setFillColor(LIGHT)
         c.setStrokeColor(BORDER)
