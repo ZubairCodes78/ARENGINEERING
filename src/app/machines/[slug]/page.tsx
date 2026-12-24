@@ -17,7 +17,6 @@ import {
   Wrench,
 } from "lucide-react";
 import MachineInquiryForm from "@/components/MachineInquiryForm";
-import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import SocialIcon from "@/components/SocialIcon";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -239,7 +238,7 @@ export default async function MachineDetailPage({ params }: MachineDetailPagePro
 
         <FadeUp>
           <div className="grid gap-14 xl:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)] xl:items-center">
-            <ProductGallery images={productImages} productName={product.name} />
+            <ProductGallery key={product.slug} images={productImages} productName={product.name} />
 
             <section className="max-w-2xl xl:pt-1">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
@@ -543,7 +542,14 @@ export default async function MachineDetailPage({ params }: MachineDetailPagePro
               </div>
               <div className="mt-9 grid gap-7 md:grid-cols-3">
                 {related.map((relatedProduct) => (
-                  <ProductCard key={relatedProduct.slug} product={relatedProduct} />
+                  <Link
+                    key={relatedProduct.slug}
+                    href={`/machines/${getMachineSlug(relatedProduct.slug)}`}
+                    className="flex items-center justify-between gap-4 rounded-xl border border-border bg-white p-5 font-semibold text-primary hover:border-secondary hover:text-secondary"
+                  >
+                    {relatedProduct.name}
+                    <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  </Link>
                 ))}
               </div>
             </section>
